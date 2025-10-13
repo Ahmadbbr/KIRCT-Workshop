@@ -1,4 +1,4 @@
-**Standard Operating Procedure (SOP): For Bioinfomatics tools**
+# **Standard Operating Procedure (SOP): For Bioinfomatics tools**
 
 ### **Purpose**
 
