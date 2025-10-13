@@ -1,10 +1,11 @@
 
 
-##  **Standard Operating Procedure (SOP): For Bioinfomatics tools
+**Standard Operating Procedure (SOP): For Bioinfomatics tools**
 
 ### **Purpose**
 
-This SOP describes how to set up a conda environment and perform quality control and trimming of FASTQ sequencing data using **FastQC**, **MultiQC**, and **Trimmomatic**.
+This SOP describes how to set up a conda environment and perform quality control and trimming of FASTQ sequencing data using 
+**FastQC** // **MultiQC** // Trimmomatic**.
 
 **First step**: **1. Install Conda**
 
