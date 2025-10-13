@@ -5,9 +5,11 @@
 ### **Purpose**
 
 This SOP describes how to set up a conda environment and perform quality control and trimming of FASTQ sequencing data using 
-**FastQC** // **MultiQC** // Trimmomatic**.
+**FastQC**  
+**MultiQC**  
+**Trimmomatic**.
 
-**First step**: **1. Install Conda**
+**1. Install Conda**
 
 If you don’t already have Conda installed, install **Miniconda**:
 # Download Miniconda installer (Linux)
@@ -20,16 +22,15 @@ source ~/.bashrc
 **Check installation**:
 conda --version
 
-**Second Step**: **2. Create and Activate a Conda Environment**
+**2. Create and Activate a Conda Environment**
 
 Create an environment for your bioinformatics tools:
 **for example**
-conda create -n mlst_env
-
+conda create -n qc_env
 **Activate it**:
-conda activate mlst_env
+conda activate qc_env
 
-**Third step**: **3. Install Required Tools**
+**3. Install Required Tools**
 
 Install **FastQC**, **MultiQC**, and **Trimmomatic** from Bioconda:
 
@@ -43,7 +44,7 @@ trimmomatic -version or trimmomatic -h
 
 **4. FastQC for Quality Check**
 
-mkdir -p fastqc_result #this will make a directory called fastqc_result
+mkdir -p fastqc_result   #this will make a directory called fastqc_result
 fastqc fastq_data/*.fastq.gz -o fastqc_result/ #this command will run QC and direct the output to fastqc_result directory
 
 
@@ -55,16 +56,14 @@ multiqc ./  #This command will run for all the individual QC and aggregate the r
 
 
 **6. Trimming Low-Quality Reads with Trimmomatic**
-for single file paired-end
- trimmomatic PE ../fastq_data/Sample_3cc326fantam_R1.fastq.gz ../fastq_data/Sample_3cc326fantam_R2.fastq.gz Sample_3cc326fantam_R1_paired.fastq.gz Sample_3cc326fantam_R1_unpaired.fastq.gz Sample_3cc326fantam_R2_paired.fastq.gz Sample_3cc326fantam_R2_unpaired.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:2:True LEADING:5 TRAILING:5 MINLEN:25
+**for single file paired-end**
+trimmomatic PE ../fastq_data/Sample_3cc326fantam_R1.fastq.gz ../fastq_data/Sample_3cc326fantam_R2.fastq.gz Sample_3cc326fantam_R1_paired.fastq.gz Sample_3cc326fantam_R1_unpaired.fastq.gz Sample_3cc326fantam_R2_paired.fastq.gz Sample_3cc326fantam_R2_unpaired.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:2:True LEADING:5 TRAILING:5 MINLEN:25
+ 
 **for the multiple files**
 I looped through using a bash script
-
 #!/bin/bash
-
 # Create an output directory for trimmed reads
 mkdir -p trimmed_result
-
 for R1 in fastq_data/*_R1.fastq.gz #Provinding the relative path
 do
     # Matching R2 file
@@ -105,7 +104,7 @@ multiqc ./ # This will take all the trimmed fastqc and aggregate them
  **Author**
 
 **Ahmad Abdulhadi**
-Microbiology Laboratory/AMR Research Unit, Kano Independent Research Centre Trust
+Microbiology Laboratory/AMR Research Unit, Kano Independent Research Centre Trust  
 ahmad.abdulhadi@kirct.com
 
 
