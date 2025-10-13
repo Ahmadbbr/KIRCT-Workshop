@@ -4,8 +4,9 @@
 
 ### **Purpose**
 
-This SOP describes how to set up a conda environment and perform quality control and trimming of FASTQ sequencing data using 
-**FastQC**  
+This SOP describes how to set up a conda environment and perform quality control and trimming of FASTQ sequencing data using   
+  
+ **FastQC**  
 **MultiQC**  
 **Trimmomatic**.
 
@@ -56,8 +57,9 @@ multiqc ./  #This command will run for all the individual QC and aggregate the r
 
 
 **6. Trimming Low-Quality Reads with Trimmomatic**
-**for single file paired-end**  
-trimmomatic PE ../fastq_data/Sample_3cc326fantam_R1.fastq.gz ../fastq_data/Sample_3cc326fantam_R2.fastq.gz Sample_3cc326fantam_R1_paired.fastq.gz Sample_3cc326fantam_R1_unpaired.fastq.gz Sample_3cc326fantam_R2_paired.fastq.gz Sample_3cc326fantam_R2_unpaired.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:2:True LEADING:5 TRAILING:5 MINLEN:25
+**for single file paired-end**    
+  
+  trimmomatic PE ../fastq_data/Sample_3cc326fantam_R1.fastq.gz ../fastq_data/Sample_3cc326fantam_R2.fastq.gz Sample_3cc326fantam_R1_paired.fastq.gz Sample_3cc326fantam_R1_unpaired.fastq.gz Sample_3cc326fantam_R2_paired.fastq.gz Sample_3cc326fantam_R2_unpaired.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:2:True LEADING:5 TRAILING:5 MINLEN:25
  
 **for the multiple files**
 I looped through using a bash script
@@ -94,7 +96,7 @@ chmod +x trimmed.sh
 
 
 **7. Run FastQC and MultiQC Again (Post-Trimming)**
-Check the quality of trimmed reads:
+**Check the quality of trimmed reads**:
 
 mkdir trimmed_fastqc && fastqc *.fastq.gz -o trimmed_fastqc/
 
