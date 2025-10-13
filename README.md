@@ -45,8 +45,8 @@ trimmomatic -version or trimmomatic -h
 
 **4. FastQC for Quality Check**
 
-mkdir -p fastqc_result   #this will make a directory called fastqc_result
-fastqc fastq_data/*.fastq.gz -o fastqc_result/ #this command will run QC and direct the output to fastqc_result directory
+mkdir -p fastqc_result      #this will make a directory called fastqc_result  
+fastqc fastq_data/*.fastq.gz -o fastqc_result/   #this command will run QC and direct the output to fastqc_result directory
 
 
 **5. MultiQC**
