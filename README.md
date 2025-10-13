@@ -56,7 +56,7 @@ multiqc ./  #This command will run for all the individual QC and aggregate the r
 
 
 **6. Trimming Low-Quality Reads with Trimmomatic**
-**for single file paired-end**
+**for single file paired-end**  
 trimmomatic PE ../fastq_data/Sample_3cc326fantam_R1.fastq.gz ../fastq_data/Sample_3cc326fantam_R2.fastq.gz Sample_3cc326fantam_R1_paired.fastq.gz Sample_3cc326fantam_R1_unpaired.fastq.gz Sample_3cc326fantam_R2_paired.fastq.gz Sample_3cc326fantam_R2_unpaired.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:2:True LEADING:5 TRAILING:5 MINLEN:25
  
 **for the multiple files**
@@ -107,8 +107,3 @@ multiqc ./ # This will take all the trimmed fastqc and aggregate them
 Microbiology Laboratory/AMR Research Unit, Kano Independent Research Centre Trust  
 ahmad.abdulhadi@kirct.com
 
-
-
-
-Would you like me to make this a ready-to-upload **README.md file** (with Markdown formatting and emojis for GitHub display)?
-I can also include a **"Usage Example"** section showing sample output and command workflow.
